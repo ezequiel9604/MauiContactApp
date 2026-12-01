@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Logging;
 using ContactApp.Services;
 using ContactApp.Views;
+using ContactApp.Views.Login;
 using ContactApp.ViewModels;
 using ZXing.Net.Maui.Controls;
 
@@ -33,8 +34,9 @@ namespace ContactApp
                 }
             );
             builder.Services.AddSingleton<ContactService>();
+            builder.Services.AddSingleton<AuthService>();
             builder.Services.AddSingleton<ContactsViewModel>();
-            builder.Services.AddTransient<ContactPage>();
+            builder.Services.AddSingleton<LoginViewModel>();
 
 #if DEBUG
             builder.Logging.AddDebug();

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ContactApp.ViewModels"
+             x:Class="ContactApp.Views.Login.LoginContactPage"
+             x:DataType="vm:LoginViewModel"
+             Title="Login"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="*,Auto" Padding="24,0">
+
+        <ScrollView Grid.Row="0" VerticalScrollBarVisibility="Never">
+            <VerticalStackLayout VerticalOptions="Center" Spacing="24" Padding="0,32">
+
+                <!-- Header -->
+                <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                    <Border WidthRequest="72"
+                            HeightRequest="72"
+                            BackgroundColor="#E8F0FE"
+                            StrokeThickness="0"
+                            StrokeShape="RoundRectangle 36"
+                            HorizontalOptions="Center">
+                        <Label Text="👥" FontSize="32"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <Label Text="Welcome back"
+                           FontSize="24"
+                           FontAttributes="Bold"
+                           TextColor="#1C1C1E"
+                           HorizontalOptions="Center" />
+                    <Label Text="Sign in to manage your contacts"
+                           FontSize="14"
+                           TextColor="#8E8E93"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- Form card -->
+                <Border Padding="16"
+                        Margin="10,0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 8"
+                        StrokeThickness="0">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Offset="0,2" Radius="8" Opacity="0.08" />
+                    </Border.Shadow>
+
+                    <VerticalStackLayout Spacing="16">
+
+                        <!-- Email -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Email"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#8E8E93" />
+                            <Border Padding="12,0"
+                                    BackgroundColor="#F2F2F7"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8">
+                                <Entry x:Name="emailEntry"
+                                       Text="{Binding Email}"
+                                       Placeholder="you@example.com"
+                                       PlaceholderColor="#C7C7CC"
+                                       TextColor="#1C1C1E"
+                                       FontSize="14"
+                                       Keyboard="Email"
+                                       ReturnType="Next"
+                                       BackgroundColor="Transparent"
+                                       HeightRequest="44" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Password"
+                                   FontSize="12"
+                                   FontAttributes="Bold"
+                                   TextColor="#8E8E93" />
+                            <Border Padding="12,0,4,0"
+                                    BackgroundColor="#F2F2F7"
+                                    StrokeThickness="0"
+                                    StrokeShape="RoundRectangle 8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Entry x:Name="passwordEntry"
+                                           Text="{Binding Password}"
+                                           Grid.Column="0"
+                                           Placeholder="Enter your password"
+                                           PlaceholderColor="#C7C7CC"
+                                           TextColor="#1C1C1E"
+                                           FontSize="14"
+                                           IsPassword="True"
+                                           ReturnType="Done"
+                                           BackgroundColor="Transparent"
+                                           HeightRequest="44" />
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Error -->
+                        <Label x:Name="errorLabel"
+                               FontSize="12"
+                               TextColor="IndianRed" />
+
+                        <!-- Login button -->
+                        <Button Text="Log In"
+                                Command="{Binding LoginCommand}"
+                                BackgroundColor="#1A73E8"
+                                TextColor="White"
+                                FontSize="16"
+                                CornerRadius="8"
+                                HeightRequest="10" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Footer -->
+        <!--<HorizontalStackLayout Grid.Row="1"
+                               HorizontalOptions="Center"
+                               Spacing="4"
+                               Padding="0,8,0,16">
+            <Label Text="Don't have an account?" FontSize="14" TextColor="#8E8E93" />
+            <Label Text="Sign up" FontSize="14" FontAttributes="Bold" TextColor="#1A73E8">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding GoToSignUpCommand}" />
+                </Label.GestureRecognizers>
+            </Label>
+        </HorizontalStackLayout>-->
+    </Grid>
+</ContentPage>

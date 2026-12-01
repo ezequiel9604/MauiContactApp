@@ -5,11 +5,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ContactApp"
     xmlns:views="clr-namespace:ContactApp.Views"
+    xmlns:login="clr-namespace:ContactApp.Views.Login"
     Title="ContactApp">
 
     <ShellContent
         Title="Home"
-        ContentTemplate="{DataTemplate views:ContactPage}"
-        Route="ContactPage" />
+        ContentTemplate="{DataTemplate login:LoginContactPage}"
+        Route="LoginContactPage" />
 
 </Shell>

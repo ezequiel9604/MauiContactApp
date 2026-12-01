@@ -1,4 +1,5 @@
 ﻿using ContactApp.Views;
+using ContactApp.Views.Login;
 
 namespace ContactApp
 {
@@ -8,6 +9,7 @@ namespace ContactApp
         {
             InitializeComponent();
 
+            Routing.RegisterRoute(nameof(LoginContactPage), typeof(LoginContactPage));
             Routing.RegisterRoute(nameof(ContactPage), typeof(ContactPage));
             Routing.RegisterRoute(nameof(EditContactPage), typeof(EditContactPage));
             Routing.RegisterRoute(nameof(AddContactPage), typeof(AddContactPage));
