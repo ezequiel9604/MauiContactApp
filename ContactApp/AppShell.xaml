@@ -6,11 +6,17 @@
     xmlns:local="clr-namespace:ContactApp"
     xmlns:views="clr-namespace:ContactApp.Views"
     xmlns:login="clr-namespace:ContactApp.Views.Login"
-    Title="ContactApp">
+    Title="ContactApp"
+    Shell.FlyoutBehavior="Disabled">
 
     <ShellContent
         Title="Home"
         ContentTemplate="{DataTemplate login:LoginContactPage}"
         Route="LoginContactPage" />
+    
+    <ShellContent
+        Title="Contacts"
+        ContentTemplate="{DataTemplate views:ContactPage}"
+        Route="ContactPage" />
 
 </Shell>

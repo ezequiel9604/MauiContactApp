@@ -15,7 +15,7 @@ namespace ContactApp.Services
 
         public async Task<HttpResponseMessage> LoginAsync(string email, string password)
         {
-            var loginData = new { Email = email, Password = password };
+            var loginData = new { email, password };
             return await _httpClient.PostAsJsonAsync("auth/login", loginData);
         }
 

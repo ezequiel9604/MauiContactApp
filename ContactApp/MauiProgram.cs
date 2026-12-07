@@ -38,9 +38,9 @@ namespace ContactApp
             builder.Services.AddSingleton<ContactsViewModel>();
             builder.Services.AddSingleton<LoginViewModel>();
 
-#if DEBUG
-            builder.Logging.AddDebug();
-#endif
+            #if DEBUG
+                builder.Logging.AddDebug();
+            #endif
 
             return builder.Build();
         }

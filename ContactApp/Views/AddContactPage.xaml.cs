@@ -29,13 +29,13 @@ public partial class AddContactPage : ContentPage
         if (isAdded)
         {
             await DisplayAlertAsync("Success", "Contact added successfully.", "OK");
-            await Shell.Current.GoToAsync("..");
+            await Shell.Current.GoToAsync($"//{nameof(ContactPage)}");
         }
     }
 
     private void BtnCancel_Clicked(object sender, EventArgs e)
     {
-        Shell.Current.GoToAsync("..");
+        Shell.Current.GoToAsync($"//{nameof(ContactPage)}");
     }
 
     private void ContactControl_OnError(object sender, string errorMessage)

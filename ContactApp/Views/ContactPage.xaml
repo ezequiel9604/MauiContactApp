@@ -5,38 +5,49 @@
              xmlns:models="clr-namespace:ContactApp.Models"
              x:DataType="vm:ContactsViewModel"
              x:Class="ContactApp.Views.ContactPage"
-             Title="Contacts">
+             Title="Contacts"
+             Shell.NavBarIsVisible="False">
 
     <Grid RowDefinitions="Auto,*,Auto">
         <Grid Grid.Row="0"
-              ColumnDefinitions="*,Auto"
-              ColumnSpacing="8"
-              Padding="0,8,16,6">
+          ColumnDefinitions="*,Auto,Auto"
+          ColumnSpacing="8"
+          Padding="0,8,16,6">
 
             <SearchBar x:Name="searchBar"
-               Grid.Column="0"
-               Placeholder="Search contacts..."
-               PlaceholderColor="#C7C7CC"
-               TextColor="#1C1C1E"
-               CancelButtonColor="#1A73E8"
-               BackgroundColor="Transparent"
-               TextChanged="SearchBar_TextChanged" />
+                   Grid.Column="0"
+                   Placeholder="Search contacts..."
+                   PlaceholderColor="#C7C7CC"
+                   TextColor="#1C1C1E"
+                   CancelButtonColor="#1A73E8"
+                   BackgroundColor="Transparent"
+                   TextChanged="SearchBar_TextChanged" />
 
             <ImageButton x:Name="btnSorting"
-                 Grid.Column="1"
-                 Source="sort_icon.png"
-                 BackgroundColor="Transparent"
-                 CornerRadius="8"
-                 WidthRequest="18"
-                 HeightRequest="18"
-                 Padding="8"
-                 Aspect="AspectFit"
-                 VerticalOptions="Center"
-                 Clicked="BtnSorting_Clicked" />
+                     Grid.Column="1"
+                     Source="sort_icon.png"
+                     BackgroundColor="Transparent"
+                     CornerRadius="8"
+                     WidthRequest="18"
+                     HeightRequest="18"
+                     Padding="8"
+                     Aspect="AspectFit"
+                     VerticalOptions="Center"
+                     Clicked="BtnSorting_Clicked" />
+
+            <Button x:Name="btnLogout"
+                Grid.Column="2"
+                Text="Logout"
+                BackgroundColor="Transparent"
+                TextColor="IndianRed"
+                FontSize="14"
+                FontAttributes="Bold"
+                Padding="8,4"
+                VerticalOptions="Center"
+                Clicked="BtnLogout_Clicked" />
         </Grid>
-        <!-- Search Bar -->
+        <!-- Search Bar and logout button -->
        
-        
         <RefreshView 
             Grid.Row="1" 
             Command="{Binding LoadCommand}" 

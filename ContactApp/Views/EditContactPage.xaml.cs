@@ -28,7 +28,7 @@ public partial class EditContactPage : ContentPage
         if(_contact == null)
         {
             DisplayAlertAsync("Error", "Contact not found.", "OK");
-            Shell.Current.GoToAsync("..");
+            Shell.Current.GoToAsync($"//{nameof(ContactPage)}");
             return;
         }
 
@@ -55,12 +55,12 @@ public partial class EditContactPage : ContentPage
             }
         }
 
-        await Shell.Current.GoToAsync("..");
+        await Shell.Current.GoToAsync($"//{nameof(ContactPage)}");
     }
 
     public void BtnCancel_Clicked(object sender, EventArgs e)
     {
-        Shell.Current.GoToAsync("..");
+        Shell.Current.GoToAsync($"//{nameof(ContactPage)}");
     }
 
     public void ContactControl_OnError(object sender, string errorMessage)

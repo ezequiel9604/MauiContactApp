@@ -1,9 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using ContactApp.Views;
 using ContactApp.Services;
+using System.Net.Http.Json;
 
 namespace ContactApp.ViewModels
 {
@@ -24,22 +23,33 @@ namespace ContactApp.ViewModels
         }
 
         [RelayCommand]
-        private async Task LoginAsync()
+        public async Task LoginAsync()
         {
             try
             {
-                var response = await _authService.LoginAsync(Email, Password);
-                if (response.IsSuccessStatusCode)
+                if(string.IsNullOrWhiteSpace(Email) || string.IsNullOrWhiteSpace(Password))
                 {
-                    // TODO:
-                    // Handle successful login
-                    // Navigate to the next page or perform other actions
+                    await Shell.Current.DisplayAlertAsync("Validation Error", "Email and Password cannot be empty.", "OK");
+                    return;
+                }
+
+
+                var res = await _authService.LoginAsync(Email, Password);
+                if (res.IsSuccessStatusCode)
+                {
+                    var token = await res.Content.ReadAsStringAsync();
+                    Console.WriteLine($"Auth Token: {token}");
+                    await SecureStorage.SetAsync("auth_token", token);
+
+                    await Task.Delay(500);
+
+                    await Shell.Current.GoToAsync(nameof(ContactPage));
                 }
                 else
                 {
                     // Handle login failure
-                    var errorMessage = await response.Content.ReadAsStringAsync();
-                    await Shell.Current.DisplayAlertAsync("Login Failed", errorMessage, "OK");
+                    var errorMessage = await res.Content.ReadFromJsonAsync<ErrorMessageApi>();
+                    await Shell.Current.DisplayAlertAsync("Login Failed", errorMessage?.ToString(), "OK");
                 }
             }
             catch (Exception ex)

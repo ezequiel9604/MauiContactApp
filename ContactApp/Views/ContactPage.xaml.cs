@@ -1,5 +1,6 @@
 using ContactApp.Models;
 using ContactApp.ViewModels;
+using ContactApp.Views.Login;
 using Communication = Microsoft.Maui.ApplicationModel.Communication;
 using Contact = ContactApp.Models.Contact;
 
@@ -185,4 +186,21 @@ public partial class ContactPage : ContentPage
 
         RefreshList();
     }
+
+    public async void BtnLogout_Clicked(object sender, EventArgs e)
+    {
+        bool confirm = await DisplayAlertAsync("Logout", "Are you sure you want to logout?", "Yes", "No");
+        if (!confirm) return;
+
+        try
+        {
+            SecureStorage.Remove("auth_token");
+            await Shell.Current.GoToAsync($"//{nameof(LoginContactPage)}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($">>>>>>>>>>>: {ex.Message}");
+        }
+    }
+
 }
